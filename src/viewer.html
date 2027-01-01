@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15191e" />
+    <title>MCbrian 01 · Interactive 3D drone by Brian Lukonsolo</title>
+    <meta name="author" content="Brian Lukonsolo" />
+    <meta
+      name="description"
+      content="Explore Brian Lukonsolo’s 2014 drone concept in 3D. Inspect the tilting camera and Raspberry Pi 5, switch to wireframe or X-ray, or watch a 54-second studio tour."
+    />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="canonical" href="https://brianlukonsolo.github.io/MCbrian-01/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MCbrian 01 · Interactive 3D drone" />
+    <meta
+      property="og:description"
+      content="A drone concept Brian Lukonsolo designed in 2014, reconstructed from a single screenshot. Explore its airframe, camera and electronics in 3D."
+    />
+    <meta property="og:url" content="https://brianlukonsolo.github.io/MCbrian-01/" />
+    <meta property="og:image" content="https://brianlukonsolo.github.io/MCbrian-01/studio.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="840" />
+    <meta
+      property="og:image:alt"
+      content="The MCbrian 01 drone with a golden airframe, teal inlays, clear camera dome and rear-mounted propeller."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript
+      ><style>
+        #viewer {
+          display: none;
+        }
+        body #fallback {
+          display: grid;
+        }
+      </style></noscript
+    >
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --ink: #f7f6f3;
+        --muted: #b1bac3;
+        --gold: #f5d299;
+        --panel: rgba(25, 30, 36, 0.88);
+        --edge: #ffffff21;
+        --gutter: clamp(18px, 3.3vw, 64px);
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        height: 100dvh;
+        overflow: hidden;
+        font:
+          14px/1.4 'Segoe UI',
+          system-ui,
+          sans-serif;
+        background: radial-gradient(
+          ellipse at 50% 44%,
+          #3c4652 0%,
+          #272f38 46%,
+          #14191f 85%,
+          #101418 100%
+        );
+        user-select: none;
+      }
+      body[data-mode='wire'] {
+        background: radial-gradient(ellipse at 48% 45%, #1f384a, #101d2a 75%, #0a131e);
+      }
+      body[data-mode='xray'] {
+        background: radial-gradient(ellipse at 50% 47%, #0c2945, #031329 70%, #030d1f);
+        --gold: #88dfff;
+      }
+      canvas#view {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas#view:active {
+        cursor: grabbing;
+      }
+      body::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(
+          #0e151ed9,
+          transparent 145px,
+          transparent calc(100% - 125px),
+          #0e151ed9
+        );
+      }
+      body.closeup::before {
+        opacity: 1;
+      }
+      header,
+      footer,
+      aside,
+      #axis {
+        position: absolute;
+        pointer-events: none;
+      }
+      header {
+        top: max(24px, 4.4vh);
+        left: var(--gutter);
+        right: var(--gutter);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .identity svg {
+        color: var(--gold);
+        width: 52px;
+        height: 52px;
+        stroke-width: 1.3;
+      }
+      h1 {
+        font:
+          600 clamp(26px, 2.55vw, 42px)/1.1 'Bahnschrift',
+          'Segoe UI',
+          sans-serif;
+        margin: 0;
+        letter-spacing: -0.035em;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 3px;
+        font-variant-numeric: tabular-nums;
+      }
+      svg {
+        height: 19px;
+        width: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        flex: none;
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        padding: 5px;
+        gap: 2px;
+        background: var(--panel);
+        border: 1px solid var(--edge);
+        box-shadow: 0 4px 16px #0002;
+        border-radius: 14px;
+        pointer-events: auto;
+        backdrop-filter: blur(12px);
+      }
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font:
+          500 14px/1 'Segoe UI',
+          system-ui,
+          sans-serif;
+        height: 38px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: none;
+        color: #c7cdd3;
+        cursor: pointer;
+        gap: 8px;
+        touch-action: manipulation;
+        transition:
+          background 0.16s,
+          color 0.16s;
+      }
+      button:not(:disabled):hover {
+        color: white;
+        background: #ffffff12;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      #modes button[aria-pressed='true'] {
+        background: var(--gold);
+        color: #1e2124;
+        font-weight: 600;
+      }
+      #views button[aria-pressed='true'],
+      aside button[aria-pressed='true'] {
+        background: #ffffff13;
+        color: var(--gold);
+        border-color: #ffffff10;
+      }
+      aside {
+        right: var(--gutter);
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      aside .tools {
+        flex-direction: column;
+        gap: 3px;
+      }
+      aside button {
+        width: 38px;
+        padding: 0;
+      }
+      aside button svg {
+        width: 21px;
+        height: 21px;
+      }
+      .rule {
+        width: 26px;
+        height: 1px;
+        background: #ffffff1f;
+        margin: 3px auto;
+      }
+      #axis {
+        width: 100px;
+        height: 100px;
+        left: var(--gutter);
+        bottom: calc(3vh + 8px);
+      }
+      footer {
+        bottom: max(3.7vh, 18px);
+        left: 50%;
+        transform: translateX(-50%);
+        display: grid;
+        justify-items: center;
+        gap: 17px;
+        white-space: nowrap;
+      }
+      .help {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .help span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .help svg {
+        height: 16px;
+        width: 16px;
+        color: #ccd2d7;
+      }
+      .touch {
+        display: none;
+      }
+      #concept {
+        left: var(--gutter);
+        position: absolute;
+        top: calc(4.4vh + 78px);
+        margin: 0;
+        max-width: 50vw;
+        color: #9dcce1;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      @media (pointer: coarse) {
+        .mouse {
+          display: none;
+        }
+        .touch {
+          display: flex;
+        }
+      }
+      @media (max-width: 960px) {
+        #axis {
+          width: 78px;
+          height: 78px;
+          left: 15px;
+          bottom: 28px;
+        }
+        button {
+          padding: 0 11px;
+        }
+        footer {
+          gap: 13px;
+        }
+      }
+      @media (max-width: 760px) {
+        #axis {
+          display: none;
+        }
+        .identity svg {
+          width: 39px;
+          height: 39px;
+        }
+        .identity {
+          gap: 10px;
+        }
+        .sub {
+          font-size: 12px;
+        }
+        button {
+          font-size: 13px;
+          padding: 0 9px;
+          gap: 6px;
+        }
+        .help {
+          gap: 14px;
+          font-size: 12px;
+        }
+        .help span {
+          gap: 4px;
+        }
+        #modes svg {
+          display: none;
+        }
+        #concept {
+          font-size: 12px;
+          top: 85px;
+          max-width: 90vw;
+        }
+      }
+      @media (max-width: 590px) and (orientation: portrait) {
+        header {
+          top: max(24px, env(safe-area-inset-top));
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 21px;
+        }
+        #modes {
+          align-self: center;
+        }
+        #modes svg {
+          display: block;
+          width: 16px;
+        }
+        button {
+          padding: 0 10px;
+          height: 36px;
+        }
+        #concept {
+          top: 152px;
+          left: 0;
+          text-align: center;
+          width: 100%;
+          max-width: none;
+        }
+        aside {
+          flex-direction: row;
+          right: auto;
+          top: auto;
+          left: 50%;
+          transform: translateX(-50%);
+          bottom: max(162px, calc(5vh + 130px));
+          gap: 8px;
+        }
+        aside .tools {
+          flex-direction: row;
+        }
+        .rule {
+          width: 1px;
+          height: 22px;
+          margin: 0 2px;
+        }
+        #views {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          width: min(340px, 94vw);
+          padding: 4px;
+        }
+        #views button {
+          flex: auto;
+          padding: 0 10px;
+        }
+        #views button:first-child {
+          flex-basis: 100%;
+          height: 32px;
+        }
+        .help {
+          gap: 12px;
+        }
+        .mouse span:last-child {
+          display: none;
+        }
+        footer {
+          bottom: max(22px, 4vh, env(safe-area-inset-bottom));
+        }
+      }
+      @media (max-height: 600px) {
+        header {
+          top: 12px;
+        }
+        footer {
+          bottom: 12px;
+        }
+        .help,
+        #axis,
+        .sub {
+          display: none;
+        }
+        #concept {
+          top: 62px;
+          font-size: 11px;
+        }
+        .identity svg {
+          width: 35px;
+          height: 35px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        button,
+        aside button {
+          height: 31px;
+          font-size: 12px;
+        }
+        aside button {
+          width: 31px;
+        }
+        aside {
+          gap: 5px;
+        }
+        .tools {
+          padding: 3px;
+          border-radius: 10px;
+        }
+        aside .tools {
+          gap: 0;
+        }
+      }
+      @media (max-width: 550px) {
+        #views button {
+          padding: 0 6px;
+          font-size: 12px;
+        }
+        #views svg {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+
+      body[data-mode='flow'] {
+        background: radial-gradient(ellipse at 50% 47%, #123951, #0b2033 70%, #081524);
+        --gold: #84e6df;
+      }
+      #concept {
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: min(580px, 90vw);
+        text-shadow: 0 1px 3px #102332;
+      }
+      #pause {
+        pointer-events: auto;
+        position: absolute;
+        left: var(--gutter);
+        top: calc(4.4vh + 135px);
+        height: 32px;
+        background: #081a2cce;
+        border-color: #345066;
+      }
+      #pause[hidden] {
+        display: none;
+      }
+      @media (max-width: 850px) {
+        #modes svg {
+          display: none;
+        }
+        #modes button {
+          padding-inline: 9px;
+        }
+        #concept {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 590px) and (orientation: portrait) {
+        #pause {
+          top: 202px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        #concept {
+          max-width: 100%;
+          top: 154px;
+        }
+        #modes button {
+          padding-inline: 7px;
+        }
+      }
+      @media (max-height: 600px) {
+        #concept {
+          top: 58px;
+          max-width: 90vw;
+        }
+        #pause {
+          left: auto;
+          right: var(--gutter);
+          top: 54px;
+          height: 24px;
+        }
+      }
+      @media (max-width: 528px) and (orientation: landscape) {
+        .identity svg {
+          display: none;
+        }
+        #modes button {
+          padding: 0 5px;
+        }
+        h1 {
+          font-size: 18px;
+        }
+      }
+      /* finish */
+    </style>
+  </head>
+  <body data-mode="solid">
+    <!-- repository -->
+    <main id="viewer">
+      <canvas
+        id="view"
+        tabindex="0"
+        aria-label="Interactive 3D model of MCbrian 01. Use arrow keys to rotate, plus or minus to zoom, and Home to reset."
+      ></canvas>
+      <div id="loading">Preparing the studio...</div>
+      <!-- showcase -->
+      <header>
+        <div class="identity">
+          <svg viewBox="0 0 56 56" aria-hidden="true">
+            <g transform="rotate(34 28 28)">
+              <path
+                d="M28 5 30 11V20L52 23V26L30 26.5V39L33 45L29 44L28 49L27 44L23 45L26 39V26.5L4 26V23L26 20V11Z"
+                fill="currentColor"
+                fill-opacity=".13"
+              />
+              <path d="M25 48H31M28 10V44M4 22V27M52 22V27" />
+            </g>
+          </svg>
+          <div>
+            <h1>
+              MCbrian 01
+              <small
+                style="
+                  font-size: 0.54em;
+                  color: var(--gold);
+                  vertical-align: middle;
+                  letter-spacing: 0.02em;
+                "
+                >R5</small
+              >
+            </h1>
+            <div class="sub">Raspberry Pi 5 &nbsp;·&nbsp; 1,330 mm span</div>
+          </div>
+        </div>
+        <div id="modes" class="tools" role="group" aria-label="Display mode">
+          <button data-mode="solid" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m12 2 9 5v10l-9 5-9-5V7Z" fill="currentColor" opacity=".2" />
+              <path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10" /></svg
+            >Studio
+          </button>
+          <button data-mode="wire" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10M3 17l9-5V2m0 10 9 5" /></svg
+            >Wireframe
+          </button>
+          <button data-mode="xray" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+            >X-ray
+          </button>
+          <button data-mode="flow" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 8h12a3 3 0 1 0-3-3M2 12h17a2 2 0 1 0-2-2M2 16h11a3 3 0 1 1-3 3" /></svg
+            >Airflow
+          </button>
+        </div>
+      </header>
+      <div id="aim" hidden>
+        <label for="pitch">Camera tilt <output for="pitch" id="degrees">22°</output></label>
+        <input id="pitch" type="range" min="0" max="90" value="22" step="1" />
+        <div><button id="ahead">Forward</button><button id="nadir">Straight down</button></div>
+      </div>
+      <div id="selector">
+        <button id="detail" aria-expanded="false" aria-controls="shots">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          <span id="shotName">Inspect</span
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div class="tools" id="shots" hidden>
+          <button data-detail="all">Whole aircraft</button>
+          <button data-detail="nose">Clear dome</button>
+          <button data-detail="optics">Downward view</button>
+          <button data-detail="motor">Brushless motor</button>
+          <button data-detail="aileron">Aileron linkage</button>
+          <button data-detail="pi">Raspberry Pi 5</button>
+          <button data-detail="bay">Electronics bay</button>
+        </div>
+      </div>
+      <p id="concept" hidden>Conceptual internal layout</p>
+      <button id="pause" hidden>Pause traces</button>
+      <aside aria-label="Model controls">
+        <div class="tools">
+          <button id="plus" title="Zoom in (+)" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+          <button id="minus" title="Zoom out (−)" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <div class="rule"></div>
+          <button id="home" title="Reset view (Home)" aria-label="Reset view">
+            <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-1v10h5v-6h4v6h5V10" /></svg>
+          </button>
+        </div>
+        <div class="tools">
+          <button id="spin" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 7C4 8 2 10 2 12c0 3 4.5 5 10 5s10-2 10-5c0-2-2-4-6-5M9 14l3 3-3 3" />
+              <path d="M12 3v8" />
+            </svg>
+          </button>
+          <button id="full" title="Full screen (F)" aria-label="Full screen">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg>
+          </button>
+        </div>
+      </aside>
+      <canvas id="axis" width="240" height="240" aria-hidden="true"></canvas>
+      <footer>
+        <nav class="tools" id="views" aria-label="Camera views">
+          <button data-view="original" aria-pressed="true" title="Three-quarter studio view">
+            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10" /></svg
+            >Perspective
+          </button>
+          <button data-view="top">Top</button><button data-view="bottom">Bottom</button>
+          <button data-view="front">Front</button><button data-view="rear">Rear</button>
+          <button data-view="left">Left</button><button data-view="right">Right</button>
+        </nav>
+        <div class="help mouse">
+          <span
+            ><svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="7" />
+              <path d="M5 10h14M12 2v8" />
+              <path d="M11 3a6 6 0 0 0-5 6h5Z" fill="currentColor" /></svg
+            >Drag to rotate</span
+          >
+          <span
+            ><svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="7" />
+              <path d="M12 6v4" stroke-width="2.5" /></svg
+            >Scroll to zoom</span
+          >
+          <span
+            ><svg viewBox="0 0 24 24">
+              <path d="M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3m-6 14 3 3 3-3" /></svg
+            >Right-drag to pan</span
+          >
+        </div>
+        <div class="help touch">Drag to rotate · Pinch to zoom · Two fingers to pan</div>
+      </footer>
+    </main>
+    <section id="fallback">
+      <div>
+        <img
+          src="studio.jpg"
+          alt="MCbrian 01 with a V-tail and clear nose dome"
+          loading="lazy"
+          width="1600"
+          height="840"
+        />
+        <h2>MCbrian 01</h2>
+        <p>A 2014 drone concept by Brian Lukonsolo, rebuilt in 3D from a single screenshot.</p>
+        <p>Open this page with JavaScript and WebGL 2 enabled to explore the model.</p>
+      </div>
+    </section>
+    <script>
+      /* bundle */
+    </script>
+  </body>
+</html>

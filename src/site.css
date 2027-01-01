@@ -1,0 +1,147 @@
+/* The repository link stays above the viewer in both studio and tour mode. */
+#viewer,
+#fallback {
+  position: absolute;
+  inset: 44px 0 0;
+}
+#viewer {
+  overflow: hidden;
+}
+#fallback {
+  display: none;
+  overflow: auto;
+  place-items: center;
+  text-align: center;
+  padding: clamp(12px, 4vw, 40px);
+  background: #071019;
+  color: #e7eef2;
+}
+#fallback img {
+  display: block;
+  width: min(90vw, 960px);
+  height: auto;
+  border-radius: 14px;
+}
+#fallback h2 {
+  margin: 20px 0 8px;
+  color: #ebbf82;
+  font:
+    600 clamp(28px, 4vw, 52px)/1.05 Bahnschrift,
+    'Segoe UI',
+    sans-serif;
+}
+#fallback p {
+  font-size: clamp(14px, 1.9vw, 17px);
+  line-height: 1.5;
+  margin: 6px auto;
+  max-width: 60ch;
+}
+body.unavailable #viewer,
+#cineFull[hidden] {
+  display: none;
+}
+body.unavailable #fallback {
+  display: grid;
+}
+@media (max-height: 600px) {
+  #shots {
+    max-height: calc(100dvh - 149px);
+  }
+}
+@media (max-width: 370px) and (orientation: portrait) {
+  #viewer .identity svg {
+    display: none;
+  }
+  #detail {
+    max-width: calc(100vw - 190px);
+  }
+}
+
+@media (max-width: 590px) and (orientation: portrait) {
+  #aim {
+    bottom: calc(max(162px, 5vh + 130px) + 58px);
+  }
+  body:not([data-mode='solid']) #film {
+    bottom: auto;
+    top: 22px;
+  }
+  #pause {
+    top: 213px;
+  }
+  #reel .readout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #reel #transport {
+    width: 100%;
+  }
+}
+@media (max-width: 590px) and (max-height: 670px) and (orientation: portrait) {
+  header {
+    top: 10px;
+    gap: 15px;
+  }
+  .sub,
+  .help {
+    display: none;
+  }
+  #selector,
+  body:not([data-mode='solid']) #film {
+    top: 10px;
+    right: 12px;
+    left: auto;
+  }
+  #shots {
+    top: 36px;
+    max-height: calc(100dvh - 100px);
+  }
+  footer {
+    bottom: 10px;
+  }
+  aside {
+    bottom: 104px;
+  }
+  #aim {
+    bottom: 158px;
+    left: 50%;
+    width: 215px;
+  }
+  #concept {
+    top: 108px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  #pause {
+    top: auto;
+    bottom: 158px;
+    left: 50%;
+    right: auto;
+    width: auto;
+  }
+  #film,
+  #lift,
+  body:not([data-mode='solid']) #film {
+    height: 30px;
+    width: auto;
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  #film,
+  #lift {
+    top: 111px;
+    bottom: auto;
+    left: auto;
+    right: 12px;
+  }
+  #lift {
+    left: 12px;
+    right: auto;
+  }
+  body:not([data-mode='solid']) #film {
+    top: 10px;
+    left: auto;
+    right: 12px;
+    bottom: auto;
+  }
+}

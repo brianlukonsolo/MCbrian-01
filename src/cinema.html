@@ -1,0 +1,59 @@
+<button id="film" title="Watch showcase">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8L7 20Z" fill="currentColor" /></svg
+  >Showcase
+</button>
+<button id="lift" hidden title="Remove or replace optical dome">
+  <svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M4 19l8-7 8 7" /></svg><span>Remove dome</span>
+</button>
+<div id="reel">
+  <div class="filmbar">
+    <div class="signature">
+      <svg viewBox="0 0 46 40" aria-hidden="true">
+        <path d="M23 3 43 32 23 23 3 32Zm0 9 9 12-9-4-9 4Z" fill="currentColor" fill-rule="evenodd" />
+        <path d="M23 26v10M18 35l5-5 5 5" /></svg
+      >MCbrian 01<em>R5</em>
+    </div>
+    <button id="explore" title="Return to the interactive studio (Esc)">
+      <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10" /></svg>Explore
+      3D
+    </button>
+  </div>
+  <div class="readout">
+    <div id="slate">
+      <div id="slug"><span id="slateno">01 / 09</span><i></i><span id="filmLabel">Airframe</span></div>
+      <div id="filmTitle">MCbrian 01</div>
+    </div>
+    <div id="transport" role="group" aria-label="Showcase controls">
+      <button id="prevShot" aria-label="Previous shot" title="Previous shot (Left arrow)">
+        <svg viewBox="0 0 24 24"><path d="M6 5v14m13-14L9 12l10 7Z" fill="currentColor" /></svg>
+      </button>
+      <button id="toggle" aria-label="Pause" title="Pause (Space)" data-playing="true">
+        <svg class="pause-icon" viewBox="0 0 24 24">
+          <path d="M7 5h2v14H7zm8 0h2v14h-2z" fill="currentColor" /></svg
+        ><svg class="play-icon" viewBox="0 0 24 24">
+          <path d="m7 4 13 8L7 20Z" fill="currentColor" />
+        </svg>
+      </button>
+      <button id="nextShot" aria-label="Next shot" title="Next shot (Right arrow)">
+        <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z" fill="currentColor" /></svg>
+      </button>
+      <div id="filmTime">00:00 <span>/ 00:54</span></div>
+      <button id="cineFull" aria-label="Full screen" title="Full screen (F)">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="sequencebar">
+    <div id="chapters">
+      <input
+        id="scrub"
+        type="range"
+        min="0"
+        max="54"
+        step=".001"
+        value="0"
+        aria-label="Showcase timeline"
+      />
+    </div>
+  </div>
+</div>

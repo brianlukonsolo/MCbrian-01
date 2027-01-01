@@ -1,0 +1,19 @@
+{
+  "name": "mcbrian-01",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive WebGL showcase for Brian Lukonsolo’s 2014 drone concept",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5"
+  }
+}

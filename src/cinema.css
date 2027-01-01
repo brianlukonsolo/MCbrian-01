@@ -1,0 +1,379 @@
+body.cinema {
+  background: #071019;
+  color: #f6f5ee;
+  --pad: clamp(22px, 4vw, 90px);
+  --tint: #ebbf82;
+}
+body.cinema header,
+body.cinema footer,
+body.cinema aside,
+body.cinema #selector,
+body.cinema #axis,
+body.cinema #lift,
+body.cinema::before,
+body:not(.cinema) #reel,
+#lift[hidden] {
+  display: none !important;
+}
+body.cinema #loading {
+  color: #d1dde4;
+}
+#reel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 11, 0.53),
+    transparent 20%,
+    transparent 69%,
+    rgba(2, 7, 11, 0.86)
+  );
+  text-shadow: 0 2px 18px #00101880;
+  z-index: 4;
+}
+#reel button,
+#reel input,
+#chapters {
+  pointer-events: auto;
+}
+.filmbar,
+.readout,
+.sequencebar {
+  left: var(--pad);
+  right: var(--pad);
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.filmbar {
+  top: max(3.8vh, env(safe-area-inset-top));
+  justify-content: space-between;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(18px, 1.6vw, 27px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-family: Bahnschrift, 'Segoe UI', sans-serif;
+}
+.signature svg {
+  width: 43px;
+  height: 43px;
+  stroke-width: 1.35;
+  color: var(--tint);
+}
+.signature em {
+  font:
+    500 12px/1 Consolas,
+    monospace;
+  letter-spacing: 0.1em;
+  border-left: 1px solid #eef8ff5c;
+  padding-left: 15px;
+  color: #ccdbe3;
+}
+body.cinema #reel button {
+  color: #f9f8f5;
+  font-size: 14px;
+  height: 40px;
+  min-width: 40px;
+  align-items: center;
+  border: 0;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+}
+body.cinema #reel button:hover {
+  background: #ffffff18;
+  color: #fff;
+}
+body.cinema #reel button:focus-visible,
+body.cinema #reel input:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
+}
+body.cinema #reel #explore {
+  height: 41px;
+  padding: 0 18px;
+  background: #16242b73;
+  border: 1px solid #e6f0fc57;
+  backdrop-filter: blur(8px);
+  border-radius: 30px;
+  font-weight: 500;
+}
+body.cinema #reel #explore:hover {
+  background: #ffffff21;
+}
+#reel #explore svg {
+  width: 18px;
+  height: 18px;
+}
+#reel .readout {
+  bottom: calc(5.8vh + 24px);
+  justify-content: space-between;
+  align-items: flex-end;
+}
+#slug {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--tint);
+  font:
+    600 12px/1.2 'Segoe UI',
+    system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.185em;
+}
+#slug i {
+  width: 39px;
+  height: 1px;
+  background: var(--tint);
+  opacity: 0.8;
+}
+#slateno {
+  font:
+    normal 13px/1.2 Consolas,
+    monospace;
+  letter-spacing: 0.06em;
+}
+#filmTitle {
+  font-family: Bahnschrift, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  font-size: clamp(31px, 3.32vw, 62px);
+  margin: 9px 0 0;
+  color: #fff;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+}
+#transport {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 0;
+}
+#transport svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+#filmTime {
+  font:
+    13px Consolas,
+    monospace;
+  letter-spacing: 0.02em;
+  color: #f0f7ff;
+  margin: 0 15px 0 10px;
+}
+#filmTime span {
+  color: #a7bdc8;
+}
+body.cinema #reel #toggle {
+  border: 1px solid #ffffff80;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff0b;
+}
+body.cinema #reel #toggle:hover {
+  color: var(--tint);
+  border-color: var(--tint);
+}
+#toggle[data-playing='true'] .play-icon,
+#toggle[data-playing='false'] .pause-icon {
+  display: none;
+}
+.sequencebar {
+  bottom: max(2.7vh, env(safe-area-inset-bottom));
+}
+#chapters {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  gap: 6px;
+  position: relative;
+  align-items: center;
+}
+#chapters div {
+  flex: 1;
+  background: #eaf5ff48;
+  height: 3px;
+  transition: height 0.18s;
+}
+#chapters:hover div {
+  height: 5px;
+}
+#chapters i {
+  display: block;
+  height: 100%;
+  background: var(--tint);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+#scrub {
+  opacity: 0;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+#film,
+#lift {
+  box-shadow: 0 3px 12px #0c1d2510;
+  pointer-events: auto;
+  font-size: 13px;
+  height: 37px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(12px);
+  padding: 0 13px;
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+}
+#film {
+  top: calc(max(18px, 3.1vh) + 62px);
+}
+#lift {
+  top: calc(max(18px, 3.1vh) + 107px);
+}
+#film svg,
+#lift svg {
+  height: 15px;
+  width: 15px;
+}
+body.cinema #film {
+  display: none;
+}
+body:not([data-mode='solid']) #film {
+  top: auto;
+  bottom: 26px;
+  left: auto;
+  right: var(--gutter);
+}
+@media (max-width: 760px) {
+  #filmTitle {
+    font-size: 31px;
+  }
+  #slug {
+    font-size: 10px;
+  }
+  #slateno {
+    font-size: 12px;
+  }
+  #filmTime {
+    display: none;
+  }
+  #reel #transport {
+    gap: 0;
+  }
+  #reel .readout {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+  #reel #transport {
+    width: 100%;
+  }
+  #cineFull {
+    margin-left: auto;
+  }
+  .signature {
+    gap: 9px;
+  }
+  .signature svg {
+    width: 33px;
+    height: 33px;
+  }
+  .signature em {
+    display: none;
+  }
+  body.cinema #reel #explore {
+    font-size: 12px;
+    height: 36px;
+    padding: 0 12px;
+  }
+  #chapters {
+    gap: 4px;
+  }
+}
+@media (max-width: 590px) and (orientation: portrait) {
+  #film,
+  #lift,
+  body:not([data-mode='solid']) #film {
+    left: auto;
+    right: 16px;
+    top: 144px;
+    font-size: 12px;
+    height: 32px;
+  }
+  #lift {
+    right: auto;
+    left: 16px;
+  }
+  body:not([data-mode='solid']) #film {
+    bottom: 215px;
+    top: auto;
+  }
+  #reel .readout {
+    bottom: calc(4vh + 24px);
+  }
+}
+@media (max-height: 600px) {
+  .filmbar {
+    top: 14px;
+  }
+  .signature svg {
+    height: 30px;
+    width: 30px;
+  }
+  #reel .readout {
+    bottom: 30px;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  #filmTitle {
+    font-size: 27px;
+  }
+  #reel #transport {
+    width: auto;
+  }
+  #reel .sequencebar {
+    bottom: 5px;
+  }
+  #slug {
+    font-size: 9px;
+  }
+  #slateno {
+    font-size: 11px;
+  }
+  .signature {
+    font-size: 17px;
+  }
+  #film,
+  #lift,
+  body:not([data-mode='solid']) #film {
+    top: auto;
+    bottom: 10px;
+    left: var(--gutter);
+    height: 30px;
+    width: 38px;
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  #lift {
+    bottom: 45px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #chapters div {
+    transition: none;
+  }
+}
